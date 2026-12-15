@@ -1,0 +1,43 @@
+{
+  "name": "veyra",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "npm run start --workspace @veyra/mobile",
+    "web": "npm run dev --workspace @veyra/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "smoke:pieces": "node supabase/tests/piece_smoke.mjs",
+    "smoke:publication": "node supabase/tests/publication_smoke.mjs",
+    "smoke:hosted:delete-account": "node supabase/tests/hosted_delete_account_smoke.mjs",
+    "smoke:hosted:worlds": "node supabase/tests/hosted_worlds_smoke.mjs",
+    "smoke:hosted": "node scripts/run-hosted-smokes.mjs",
+    "cleanup:hosted": "node scripts/run-media-cleanup.mjs",
+    "release:verify": "node scripts/release-verify.mjs",
+    "format": "prettier --write \"apps/*/src/**/*.{ts,tsx,js,mjs}\" \"apps/web/app/**/*.{ts,tsx}\" \"packages/*/src/**/*.{ts,tsx}\" \"packages/*/__tests__/**/*.{ts,tsx}\" \"apps/web/src/**/*.css\"",
+    "format:check": "prettier --check \"apps/*/src/**/*.{ts,tsx,js,mjs}\" \"apps/web/app/**/*.{ts,tsx}\" \"packages/*/src/**/*.{ts,tsx}\" \"packages/*/__tests__/**/*.{ts,tsx}\" \"apps/web/src/**/*.css\"",
+    "postinstall": "patch-package"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.0"
+  },
+  "overrides": {
+    "minimatch@>=7 <11": "^11.0.8",
+    "zod": "^4.6.7",
+    "decode-uri-component": "0.5.1",
+    "glob": "^14.0.6",
+    "test-exclude": {
+      ".": "^8.0.0",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.8"
+    }
+  },
+  "dependencies": {
+    "patch-package": "^8.0.1"
+  }
+}

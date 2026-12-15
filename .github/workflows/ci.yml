@@ -1,0 +1,45 @@
+# Formatting, lint, typecheck, application tests, and pgTAP contracts.
+# RLS assertions protect private drafts, Pieces, media, and Worlds.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  app:
+    name: Lint, typecheck, unit + render tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      # Typed-route types (.expo/types) are dev-only artifacts; without them
+      # expo-router's Href falls back to permissive strings, and tsc passes.
+      - run: npm run typecheck
+      - run: npm run test --workspaces --if-present
+      - name: Web production build
+        run: npm run build --workspace @veyra/web
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-anon-placeholder
+
+  rls:
+    name: RLS policy tests (pgTAP)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          # Matches the CLI version used locally; bump deliberately.
+          version: 2.109.1
+      # Fresh-start migration application plus every pgTAP contract file.
+      - run: supabase db start
+      - run: supabase db reset
+      - run: supabase test db

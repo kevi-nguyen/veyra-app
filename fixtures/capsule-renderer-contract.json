@@ -1,0 +1,41 @@
+{
+  "document": {
+    "themeKey": "journal",
+    "blocks": [
+      {
+        "id": "hero",
+        "type": "hero",
+        "variant": "inset",
+        "config": {},
+        "placements": [
+          { "pieceId": "p1", "focalX": 0.25, "focalY": 0.75, "cropMode": "cover", "altText": "Red chair" }
+        ]
+      },
+      {
+        "id": "sequence",
+        "type": "sequence",
+        "variant": "pair",
+        "config": {},
+        "placements": [
+          { "pieceId": "p2", "focalX": 0.5, "focalY": 0.2, "cropMode": "contain", "altText": "Blue vessel", "caption": "Found in Berlin" },
+          { "pieceId": "p3", "focalX": 0.8, "focalY": 0.5, "cropMode": "cover", "altText": "Green doorway" }
+        ]
+      },
+      {
+        "id": "palette",
+        "type": "palette",
+        "variant": "swatches",
+        "config": { "colors": ["#211E1A", "#5E7D61", "#EFE9DE"] },
+        "placements": []
+      }
+    ]
+  },
+  "expected": {
+    "themeKey": "journal",
+    "blocks": [
+      { "type": "hero", "variant": "inset", "placements": [{ "pieceId": "p1", "cropMode": "cover", "focal": "25% 75%", "altText": "Red chair" }] },
+      { "type": "sequence", "variant": "pair", "placements": [{ "pieceId": "p2", "cropMode": "contain", "focal": "50% 20%", "altText": "Blue vessel", "caption": "Found in Berlin" }, { "pieceId": "p3", "cropMode": "cover", "focal": "80% 50%", "altText": "Green doorway" }] },
+      { "type": "palette", "variant": "swatches", "placements": [], "colors": ["#211E1A", "#5E7D61", "#EFE9DE"] }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+-- The canonical product has no domain seed rows. Authored Worlds are
+-- created through the same Piece, draft, and publication paths as production.
